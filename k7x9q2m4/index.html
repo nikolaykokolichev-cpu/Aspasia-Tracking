@@ -20,7 +20,7 @@ iframe.on{opacity:1;pointer-events:auto;filter:none}
 @media(max-width:700px){html,body{height:auto;overflow:auto}.wrap{height:auto;min-height:100%;padding:10px 10px 0}.hero{margin-left:0}.stage{flex:none;overflow:visible;border-radius:24px 24px 0 0;min-height:200px}iframe{position:relative;inset:auto;display:none;width:100%;height:600px}iframe.on{display:block}}</style></head><body><div class=bg></div>
 <div class=splash id=sp>Тракинг<i>Аспазия</i></div>
 <div class=wrap><div class=top><div class=logo>Тракинг <i>Аспазия</i></div>
-<div class=nav id=nav></div><div class=hero>РМП Югозапад · € без ДДС</div></div>
+<div class=nav id=nav></div><button id=rf title="Обнови" style="border:0;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer;background:rgba(255,255,255,.55);color:#822134">↻</button><div class=hero>РМП Югозапад · € без ДДС</div></div>
 <div class=stage id=st></div></div>
 <script>
 const T=[['sup','Тракинг','sup.html'],['lkk','ЛКК','lkk-lite.html']];
@@ -30,6 +30,7 @@ function go(k){let sel=T.some(t=>t[0]===k)?k:'sup';try{localStorage.setItem('trk
  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===sel));
  st.querySelectorAll('iframe').forEach(f=>{if(f.dataset.k===sel&&!f.src)f.src=f.dataset.u+'?v='+Date.now();f.classList.toggle('on',f.dataset.k===sel)})}
 addEventListener('message',function(e){if(!e.data||!e.data.trkH||innerWidth>700)return;document.querySelectorAll('iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.trkH+'px'})});
+document.getElementById('rf').onclick=function(){var u=location.pathname+'?r='+Date.now();location.replace(u)};
 nav.onclick=e=>{if(e.target.dataset.k)go(e.target.dataset.k)};
 let s='sup';try{s=localStorage.getItem('trk-tab')||'sup'}catch(e){}
 go(s);setTimeout(()=>document.getElementById('sp').classList.add('h'),900);
