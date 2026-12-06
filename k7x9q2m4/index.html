@@ -28,7 +28,7 @@ const nav=document.getElementById('nav'),st=document.getElementById('st');
 T.forEach(([k,n,u])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;nav.appendChild(b);const f=document.createElement('iframe');f.dataset.k=k;f.dataset.u=u;st.appendChild(f)});
 function go(k){let sel=T.some(t=>t[0]===k)?k:'sup';try{localStorage.setItem('trk-tab',sel)}catch(e){}
  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===sel));
- st.querySelectorAll('iframe').forEach(f=>{if(f.dataset.k===sel&&!f.src)f.src=f.dataset.u;f.classList.toggle('on',f.dataset.k===sel)})}
+ st.querySelectorAll('iframe').forEach(f=>{if(f.dataset.k===sel&&!f.src)f.src=f.dataset.u+'?v='+Date.now();f.classList.toggle('on',f.dataset.k===sel)})}
 nav.onclick=e=>{if(e.target.dataset.k)go(e.target.dataset.k)};
 let s='sup';try{s=localStorage.getItem('trk-tab')||'sup'}catch(e){}
 go(s);setTimeout(()=>document.getElementById('sp').classList.add('h'),900);
