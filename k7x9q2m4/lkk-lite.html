@@ -150,4 +150,4 @@ db.collection('promos').onSnapshot(s=>{clearTimeout(timer);dbState='ok';PL=list(
 db.collection('shelf').onSnapshot(s=>{SH=list(s).filter(e=>e.date&&e.client);render()},()=>{});
 db.doc('meta/settings').onSnapshot(s=>{CFG=s.data()||{};render()},()=>{});
 db.doc('meta/contacts').onSnapshot(s=>{CONT=s.data()||{};render()},()=>{})})();
-</script><link rel="stylesheet" href="glass.css"></body></html>
+</script><link rel="stylesheet" href="glass.css"><script>(function(){var t;function s(){clearTimeout(t);t=setTimeout(function(){try{parent.postMessage({trkH:Math.ceil(document.body.getBoundingClientRect().height)+12},"*")}catch(e){}},60)}try{new ResizeObserver(s).observe(document.body)}catch(e){}addEventListener("load",s);addEventListener("resize",s);s()})()</script></body></html>
